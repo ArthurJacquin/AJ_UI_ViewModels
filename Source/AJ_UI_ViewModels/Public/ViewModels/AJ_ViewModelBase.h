@@ -16,9 +16,15 @@ class AJ_UI_VIEWMODELS_API UAJ_ViewModelBase : public UMVVMViewModelBase
 
 public:
 	virtual void InitializeViewModel(FSubsystemCollectionBase& Collection) {}
-	virtual void InitializeViewModelForOwner(UObject* Owner) {}
 	virtual void DeinitializeViewModel() {}
+
+	/**
+	 * Set this to true if a view model as Blueprint children
+	 */
 	virtual bool AsBlueprintData() const { return false; }
-	
+
+	/**
+	 * Gets a unique Gameplay Tag for this view model
+	 */
 	virtual FGameplayTag GetViewModelTag() const { PURE_VIRTUAL("GetViewModelTag needs to be implemented") return FGameplayTag::EmptyTag; }
 };

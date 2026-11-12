@@ -17,5 +17,6 @@ class AJ_UI_VIEWMODELS_API UAJ_ViewModelsUtilities : public UBlueprintFunctionLi
 	GENERATED_BODY()
 	
 public:
+	UFUNCTION(BlueprintCallable, Category="ViewModels")
 	static UAJ_ViewModelBase* GetViewModel(const UObject* WorldContextObject, const FGameplayTag& ViewModelTag);
 };

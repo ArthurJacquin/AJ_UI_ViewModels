@@ -36,7 +36,7 @@ void UAJ_ViewModelsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		if (UMVVMViewModelCollectionObject* ViewModelCollection = MVVMSubsystem->GetViewModelCollection())
 		{
-			// Iterate through classes derived from UViewModelBase
+			// Register pure c++ View Models
 			for (TObjectIterator<UClass> ClassIt; ClassIt; ++ClassIt)
 			{
 				UClass* Class = *ClassIt;
@@ -45,25 +45,24 @@ void UAJ_ViewModelsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 					continue;
 				}
 				
-				// Register pure c++ View Models
 				const UAJ_ViewModelBase* DefaultObject = GetDefault<UAJ_ViewModelBase>(Class);
 				if (!DefaultObject->AsBlueprintData())
 				{
 					ValidateAndAddNewViewModel(DefaultObject->GetViewModelTag(), Class, Collection, ViewModelCollection);
 				}
-				
-				// Register Blueprint View Models
-				if (const UAJ_ViewModelSettings* Settings = GetDefault<UAJ_ViewModelSettings>())
+			}
+			
+			// Register Blueprint View Models
+			if (const UAJ_ViewModelSettings* Settings = GetDefault<UAJ_ViewModelSettings>())
+			{
+				if (Settings->ViewModelsConfig.IsValid())
 				{
-					if (Settings->ViewModelsConfig.IsValid())
+					LoadedAssetHandles.AddDefaulted();
+					if (const UAJ_ViewModelConfig* ViewModelConfig = Cast<UAJ_ViewModelConfig>(AssetStreamableManager.LoadSynchronous(Settings->ViewModelsConfig)))
 					{
-						LoadedAssetHandles.AddDefaulted();
-						if (const UAJ_ViewModelConfig* ViewModelConfig = Cast<UAJ_ViewModelConfig>(AssetStreamableManager.LoadSynchronous(Settings->ViewModelsConfig)))
+						for (const FViewModelConfig& Config : ViewModelConfig->ViewModelConfigs)
 						{
-							for (const FViewModelConfig& Config : ViewModelConfig->ViewModelConfigs)
-							{
-								ValidateAndAddNewViewModel(Config.ViewModelTag, Config.ViewModelClass, Collection, ViewModelCollection);
-							}
+							ValidateAndAddNewViewModel(Config.ViewModelTag, Config.ViewModelClass, Collection, ViewModelCollection);
 						}
 					}
 				}
@@ -141,7 +140,7 @@ void UAJ_ViewModelsSubsystem::ValidateAndAddNewViewModel(const FGameplayTag& Vie
 	
 	if (ViewModelClass && ViewModelTag.IsValid())
 	{
-		UAJ_ViewModelBase* NewViewModel = NewObject<UAJ_ViewModelBase>(ViewModelClass);
+		UAJ_ViewModelBase* NewViewModel = NewObject<UAJ_ViewModelBase>(this, ViewModelClass);
 		NewViewModel->InitializeViewModel(SubsystemCollection);
 		
 		FMVVMViewModelContext Context;
