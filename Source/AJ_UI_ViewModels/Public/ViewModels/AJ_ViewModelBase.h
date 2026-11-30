@@ -21,7 +21,7 @@ public:
 	/**
 	 * Set this to true if a view model as Blueprint children
 	 */
-	virtual bool AsBlueprintData() const { return false; }
+	virtual bool ShouldInitializeViewModel() const { return true; }
 
 	/**
 	 * Gets a unique Gameplay Tag for this view model

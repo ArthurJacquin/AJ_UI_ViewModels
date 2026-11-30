@@ -46,7 +46,7 @@ void UAJ_ViewModelsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 				}
 				
 				const UAJ_ViewModelBase* DefaultObject = GetDefault<UAJ_ViewModelBase>(Class);
-				if (!DefaultObject->AsBlueprintData())
+				if (DefaultObject->ShouldInitializeViewModel())
 				{
 					ValidateAndAddNewViewModel(DefaultObject->GetViewModelTag(), Class, Collection, ViewModelCollection);
 				}

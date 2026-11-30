@@ -21,6 +21,7 @@ class AJ_UI_VIEWMODELS_API UAJ_ViewModelsSubsystem : public UWorldSubsystem
 public:
 	static UAJ_ViewModelsSubsystem* GetInstance(const UObject* WorldContextObject);
 	
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override { return true; }
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 	
