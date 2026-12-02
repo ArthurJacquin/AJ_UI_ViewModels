@@ -71,6 +71,19 @@ void UAJ_ViewModelsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	}
 }
 
+void UAJ_ViewModelsSubsystem::PostInitialize()
+{
+	Super::PostInitialize();
+
+	for (const auto& [Tag, ViewModel] : RegisteredViewModels)
+	{
+		if (ViewModel)
+		{
+			ViewModel->PostInitializeViewModel();
+		}
+	}
+}
+
 void UAJ_ViewModelsSubsystem::Deinitialize()
 {
 	Super::Deinitialize();

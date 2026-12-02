@@ -16,10 +16,15 @@ class AJ_UI_VIEWMODELS_API UAJ_ViewModelBase : public UMVVMViewModelBase
 
 public:
 	virtual void InitializeViewModel(FSubsystemCollectionBase& Collection) {}
-	virtual void DeinitializeViewModel() {}
 
 	/**
-	 * Set this to true if a view model as Blueprint children
+	 * Use this to use setup anything that references another World subsystems
+	 */
+	virtual void PostInitializeViewModel() {}
+	virtual void DeinitializeViewModel() {}
+	
+	/**
+	 * Set this to false if a view model as Blueprint children
 	 */
 	virtual bool ShouldInitializeViewModel() const { return true; }
 
